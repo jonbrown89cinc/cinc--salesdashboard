@@ -231,6 +231,25 @@
         .trend-toggle-btn .arrow { display: inline-block; transition: transform 0.3s; font-style: normal; font-size: 11px; }
         .trend-toggle-btn.open .arrow { transform: rotate(180deg); }
 
+
+        /* ── Cumulative YoY report ── */
+        .cum-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border-bottom:1px solid var(--border); }
+        .cum-kpi { background:var(--surface); padding:16px 20px; }
+        .cum-kpi .k-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text-secondary); }
+        .cum-kpi .k-val { font-size:22px; font-weight:800; color:var(--navy-900); margin-top:4px; }
+        .cum-kpi .k-sub { font-size:12px; margin-top:2px; color:var(--text-secondary); }
+        .cum-up { color:#16a34a !important; font-weight:700; }
+        .cum-down { color:#dc2626 !important; font-weight:700; }
+        .cum-table-wrap { overflow-x:auto; padding:0 28px 20px; }
+        .cum-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .cum-table th { background:var(--off-white); text-align:right; padding:9px 10px; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--text-secondary); border-bottom:2px solid var(--border); white-space:nowrap; }
+        .cum-table th:first-child, .cum-table td:first-child { text-align:left; }
+        .cum-table td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; font-variant-numeric:tabular-nums; }
+        .cum-table tr.cum-total td { font-weight:800; background:var(--gold-100); }
+        .cum-table tr.cum-muted td { color:#6b7280; font-style:italic; }
+        .cum-note { padding:0 28px 18px; font-size:12px; color:var(--text-secondary); line-height:1.5; }
+        .cum-section-title { padding:18px 28px 8px; font-size:15px; font-weight:800; color:var(--navy-900); }
+
         /* ── Trend panel ── */
         .trend-panel {
             display: none;
@@ -401,7 +420,11 @@
                 <tbody id="tableBody2026"></tbody>
             </table>
         </div>
-        <div style="padding: 10px 28px; background: var(--off-white); border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: flex-end;">
+        <div style="padding: 10px 28px; background: var(--off-white); border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+            <button class="trend-toggle-btn" id="cumToggleBtn" onclick="toggleCum()">
+                <span>📊 View Cumulative YoY Report</span>
+                <i class="arrow">▼</i>
+            </button>
             <button class="trend-toggle-btn" id="trendToggleBtn" onclick="toggleTrend()">
                 <span>📈 Year-Over-Year Trends</span>
                 <i class="arrow">▼</i>
@@ -469,6 +492,55 @@
                 <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
             </div>
         </div>
+    </div>
+
+    <!-- CUMULATIVE YoY REPORT -->
+    <div class="trend-panel" id="cumPanel">
+        <div class="header">
+            <div class="header-text">
+                <h1>Cumulative Year-Over-Year Report</h1>
+                <p id="cumSub">2026 vs. 2025 · running totals, same months compared</p>
+            </div>
+        </div>
+        <div class="trend-controls">
+            <label for="cumBasis">Compare to:</label>
+            <select id="cumBasis" onchange="renderCum()">
+                <option value="all">All 2025 sales (company total)</option>
+                <option value="current">2025 sales by current reps only</option>
+            </select>
+            <label for="cumThrough">Through:</label>
+            <select id="cumThrough" onchange="renderCum()"></select>
+        </div>
+        <div class="cum-kpis" id="cumKpis"></div>
+        <div class="charts-grid">
+            <div class="chart-section">
+                <h2>Cumulative Revenue</h2>
+                <p class="chart-sub">Running total by month, 2025 vs. 2026</p>
+                <div class="chart-wrap"><canvas id="cumRevChart"></canvas></div>
+            </div>
+            <div class="chart-section">
+                <h2>Cumulative Units</h2>
+                <p class="chart-sub">Running total by month, 2025 vs. 2026</p>
+                <div class="chart-wrap"><canvas id="cumUnitsChart"></canvas></div>
+            </div>
+        </div>
+        <div class="charts-grid-row2">
+            <div class="chart-section">
+                <h2>Cumulative Revenue Gap</h2>
+                <p class="chart-sub">2026 minus 2025 at each month-end — green is ahead, red is behind</p>
+                <div class="chart-wrap"><canvas id="cumGapChart"></canvas></div>
+            </div>
+            <div class="chart-section">
+                <h2>Cumulative Units Gap</h2>
+                <p class="chart-sub">2026 minus 2025 at each month-end — green is ahead, red is behind</p>
+                <div class="chart-wrap"><canvas id="cumUnitsGapChart"></canvas></div>
+            </div>
+        </div>
+        <div class="cum-section-title">Month-by-Month Cumulative Totals</div>
+        <div class="cum-table-wrap"><table class="cum-table" id="cumMonthTable"></table></div>
+        <div class="cum-section-title" id="cumRepTitle">By Rep</div>
+        <div class="cum-table-wrap"><table class="cum-table" id="cumRepTable"></table></div>
+        <div class="cum-note" id="cumNote"></div>
     </div>
 
     <!-- 2025 DASHBOARD -->
@@ -612,7 +684,7 @@
             {"Sales_Rep_Name":"Dave McGinley","Total_Units":2,"Total_Revenue":22376.0,"Avg_ACV":11188.0,"Avg_MRR":932.33,"Avg_Setup_Fee":149.0,"Role":"NAE","Solo":2,"Ramp":0,"Pro":0,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Gordon Black","Total_Units":0,"Total_Revenue":0,"Avg_ACV":0,"Avg_MRR":0,"Avg_Setup_Fee":0,"Role":"SAE","Solo":0,"Ramp":0,"Pro":0,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Just Frierson","Total_Units":12,"Total_Revenue":151768.0,"Avg_ACV":12647.33,"Avg_MRR":1053.94,"Avg_Setup_Fee":195.08,"Role":"NAE","Solo":5,"Ramp":2,"Pro":1,"Select":3,"Prime":1},
-            {"Sales_Rep_Name":"Krissy Stafford","Total_Units":0,"Total_Revenue":0,"Avg_ACV":0,"Avg_MRR":0,"Avg_Setup_Fee":0,"Role":"AE","Solo":0,"Ramp":0,"Pro":0,"Select":0,"Prime":0},
+            {"Sales_Rep_Name":"Krissy Stafford","Total_Units":3,"Total_Revenue":32966.0,"Avg_ACV":10988.67,"Avg_MRR":915.72,"Avg_Setup_Fee":33.0,"Role":"AE","Solo":3,"Ramp":0,"Pro":0,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Mitch Baldwin","Total_Units":11,"Total_Revenue":153280.0,"Avg_ACV":13934.55,"Avg_MRR":1161.21,"Avg_Setup_Fee":167.36,"Role":"SAE","Solo":4,"Ramp":2,"Pro":4,"Select":1,"Prime":0},
             {"Sales_Rep_Name":"Nathaniel McCormick","Total_Units":8,"Total_Revenue":95416.0,"Avg_ACV":11927.0,"Avg_MRR":993.92,"Avg_Setup_Fee":143.0,"Role":"AE","Solo":6,"Ramp":2,"Pro":0,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Ross Wheeler","Total_Units":11,"Total_Revenue":186392.0,"Avg_ACV":16944.73,"Avg_MRR":1412.06,"Avg_Setup_Fee":190.55,"Role":"NAE","Solo":3,"Ramp":3,"Pro":3,"Select":0,"Prime":2},
@@ -626,7 +698,7 @@
             {"Sales_Rep_Name":"Dave McGinley","Total_Units":5,"Total_Revenue":61540.0,"Avg_ACV":12308.0,"Avg_MRR":1025.67,"Avg_Setup_Fee":169.2,"Role":"NAE","Solo":3,"Ramp":2,"Pro":0,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Gordon Black","Total_Units":5,"Total_Revenue":60440.0,"Avg_ACV":12088.0,"Avg_MRR":1007.33,"Avg_Setup_Fee":99.0,"Role":"NAE","Solo":4,"Ramp":0,"Pro":1,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Just Frierson","Total_Units":12,"Total_Revenue":134568.0,"Avg_ACV":11214.0,"Avg_MRR":934.5,"Avg_Setup_Fee":240.75,"Role":"NAE","Solo":8,"Ramp":0,"Pro":1,"Select":2,"Prime":1},
-            {"Sales_Rep_Name":"Krissy Stafford","Total_Units":0,"Total_Revenue":0,"Avg_ACV":0,"Avg_MRR":0,"Avg_Setup_Fee":0,"Role":"AE","Solo":0,"Ramp":0,"Pro":0,"Select":0,"Prime":0},
+            {"Sales_Rep_Name":"Krissy Stafford","Total_Units":7,"Total_Revenue":83819.0,"Avg_ACV":11974.14,"Avg_MRR":997.84,"Avg_Setup_Fee":0.0,"Role":"AE","Solo":6,"Ramp":0,"Pro":0,"Select":1,"Prime":0},
             {"Sales_Rep_Name":"Mitch Baldwin","Total_Units":9,"Total_Revenue":97992.0,"Avg_ACV":10888.0,"Avg_MRR":907.33,"Avg_Setup_Fee":204.56,"Role":"SAE","Solo":8,"Ramp":0,"Pro":0,"Select":1,"Prime":0},
             {"Sales_Rep_Name":"Nathaniel McCormick","Total_Units":7,"Total_Revenue":79378.0,"Avg_ACV":11339.71,"Avg_MRR":944.98,"Avg_Setup_Fee":49.71,"Role":"AE","Solo":5,"Ramp":0,"Pro":2,"Select":0,"Prime":0},
             {"Sales_Rep_Name":"Ross Wheeler","Total_Units":11,"Total_Revenue":174304.0,"Avg_ACV":15845.82,"Avg_MRR":1320.48,"Avg_Setup_Fee":158.45,"Role":"NAE","Solo":3,"Ramp":4,"Pro":1,"Select":2,"Prime":1},
@@ -761,7 +833,9 @@
         'Austin Owen':         { '2026_Nov': 3 },
         'Nathaniel McCormick': { '2026_Nov': 1 },
         'Stephen Kessler':     { '2026_Nov': 1 },
-        'Suzanne McLean':      { '2026_Nov': 1 }
+        'Suzanne McLean':      { '2026_Nov': 1 },
+        // Apr/May sales credited to Krissy before she reported to JB; no appointments tracked, so excluded from close rate
+        'Krissy Stafford':     { '2026_Apr': 3, '2026_May': 7 }
     };
     function getGifted(repName, key) {
         const g = giftedDeals[repName];
@@ -1256,6 +1330,176 @@
         });
     }
 
+</script>
+<script>
+// ── Cumulative YoY report ─────────────────────────────────────────────
+const cumData2025 = {"Amber Westfield":{"u":[6,6,6,6,0,0,0,0,0,0,0,0],"r":[81729.0,79632.0,76930.0,69228.0,0,0,0,0,0,0,0,0]},"Austin Owen":{"u":[11,13,16,13,11,6,11,10,10,8,9,10],"r":[147314.0,182677.5,238609.0,165947.0,139469.0,83628.0,129992.0,122980.0,121240.0,106906.0,119449.0,119782.0]},"Chris Millsaps":{"u":[0,0,0,0,0,0,0,0,2,0,0,0],"r":[0,0,0,0,0,0,0,0,19476.0,0,0,0]},"Chuck Crosby":{"u":[16,15,8,8,9,8,11,13,12,11,8,10],"r":[204071.0,176338.0,118805.0,108105.0,129693.0,121104.0,144357.0,176956.0,162462.0,168986.0,101914.0,144082.0]},"Dave McGinley":{"u":[0,0,0,0,0,0,0,1,3,7,4,5],"r":[0,0,0,0,0,0,0,10988.0,32464.0,88916.0,52552.0,55541.0]},"Evan Burns":{"u":[5,9,3,8,5,3,5,1,0,0,0,0],"r":[65143.0,137299.0,42667.0,103910.0,59244.0,38667.0,57654.0,13990.0,0,0,0,0]},"Gordon Black":{"u":[7,13,14,9,9,13,13,6,9,9,9,7],"r":[84417.0,178347.0,151440.0,119792.0,104192.0,146050.0,157248.0,90740.0,105092.0,122692.0,117397.0,84889.0]},"Janelle Keller":{"u":[7,6,7,6,8,0,0,0,0,0,0,0],"r":[95818.0,85231.0,88517.0,71728.0,92805.0,0,0,0,0,0,0,0]},"Jay Perez":{"u":[5,0,0,0,0,0,0,0,0,0,0,0],"r":[67900.0,0,0,0,0,0,0,0,0,0,0,0]},"Jonathan Brown":{"u":[0,0,0,0,0,2,0,0,0,0,0,0],"r":[0,0,0,0,0,43900.0,0,0,0,0,0,0]},"Just Frierson":{"u":[14,17,16,15,23,11,13,13,11,12,11,16],"r":[184432.0,222199.0,220409.0,185120.0,310424.0,132468.0,141544.0,138844.0,127468.0,140268.0,145193.0,215844.0]},"Kathryn Powell":{"u":[0,0,0,0,0,1,0,0,0,0,0,0],"r":[0,0,0,0,0,9950.0,0,0,0,0,0,0]},"Kevin Hoehn":{"u":[18,14,10,13,13,10,13,12,13,10,5,15],"r":[244790.0,205532.0,123381.0,176144.0,158744.0,128780.0,167450.0,162056.0,176845.0,137792.0,65641.0,189821.0]},"Krissy Stafford":{"u":[0,0,0,0,0,0,0,0,0,1,6,5],"r":[0,0,0,0,0,0,0,0,0,10988.0,62346.0,57207.0]},"Mark Presley":{"u":[4,4,1,2,1,0,0,0,0,0,0,0],"r":[54903.5,39786.0,15288.0,27776.0,9989.0,0,0,0,0,0,0,0]},"Mitch Baldwin":{"u":[13,15,14,11,7,12,12,13,10,11,11,8],"r":[183946.0,208321.0,186632.0,149853.0,89270.5,184256.0,143272.0,171794.0,132830.0,144274.0,149794.0,107440.0]},"Nathaniel McCormick":{"u":[0,0,0,0,0,1,3,8,12,3,6,6],"r":[0,0,0,0,0,10988.0,34768.0,94004.0,144256.0,38264.0,70834.0,71230.0]},"Ross Wheeler":{"u":[11,4,17,13,14,10,9,10,12,10,3,11],"r":[145571.0,55052.0,211696.0,162947.0,205132.0,132683.0,140592.0,131786.0,155057.5,148607.0,47066.0,156881.0]},"Shawn Craig":{"u":[0,0,0,0,0,1,2,1,0,0,0,0],"r":[0,0,0,0,0,9900.0,21300.0,21200.0,0,0,0,0]},"Stephen Kessler":{"u":[14,13,19,12,10,12,14,3,12,8,11,8],"r":[167745.0,189244.0,278980.0,158671.0,161180.0,167563.0,203338.0,47368.0,161775.5,106907.0,154673.0,114805.5]},"Suzanne McLean":{"u":[0,4,13,17,14,12,17,13,11,9,9,9],"r":[0,50353.0,185757.0,242297.0,185341.0,169368.0,238548.0,221434.5,187164.0,155683.0,119930.0,132096.0]},"Trey Carrion":{"u":[4,1,4,4,3,7,5,7,11,8,10,11],"r":[58207.0,11488.0,51384.0,50886.0,32103.5,94180.5,51440.0,83809.0,141401.0,96069.0,131146.5,136850.0]},"Tricia Sandberg":{"u":[20,15,19,16,18,14,13,12,12,14,8,11],"r":[286964.0,196325.0,279678.0,231708.0,235889.0,201837.0,172944.0,158156.0,157256.0,242645.0,94714.0,157968.0]}};
+
+const cumMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const cumCharts = {};
+
+function cumLast2026() {
+    let last = -1;
+    cumMonths.forEach((m, i) => {
+        const d = datasets2026['2026_' + m] || [];
+        if (d.some(r => r.Total_Units > 0)) last = i;
+    });
+    return last;
+}
+function cum2026Month(i) {
+    const d = datasets2026['2026_' + cumMonths[i]] || [];
+    return { u: d.reduce((s, r) => s + r.Total_Units, 0), r: d.reduce((s, r) => s + r.Total_Revenue, 0) };
+}
+function cum2026Rep(name, thru) {
+    let u = 0, r = 0;
+    for (let i = 0; i <= thru; i++) {
+        const row = (datasets2026['2026_' + cumMonths[i]] || []).find(x => x.Sales_Rep_Name === name);
+        if (row) { u += row.Total_Units; r += row.Total_Revenue; }
+    }
+    return { u, r };
+}
+function cumReps2026() { return new Set(datasets2026['2026_Jan'].map(r => r.Sales_Rep_Name)); }
+function cum2025Month(i, basis) {
+    const cur = cumReps2026();
+    let u = 0, r = 0;
+    Object.entries(cumData2025).forEach(([name, v]) => {
+        if (basis === 'current' && !cur.has(name)) return;
+        u += v.u[i]; r += v.r[i];
+    });
+    return { u, r };
+}
+const cumFmtMoney = v => (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const cumFmtSigned = v => (v > 0 ? '+' : v < 0 ? '-' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
+const cumFmtSignedN = v => (v > 0 ? '+' : '') + v.toLocaleString('en-US');
+const cumPct = (a, b) => b > 0 ? ((a - b) / b) * 100 : null;
+const cumFmtPct = p => p === null ? '—' : (p > 0 ? '+' : '') + p.toFixed(1) + '%';
+const cumCls = v => v > 0 ? 'cum-up' : v < 0 ? 'cum-down' : '';
+
+function initCumControls() {
+    const sel = document.getElementById('cumThrough');
+    if (sel.options.length) return;
+    const last = cumLast2026();
+    for (let i = 0; i <= last; i++) {
+        const o = document.createElement('option');
+        o.value = i; o.textContent = (i === 0 ? 'January' : 'January – ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][i]);
+        sel.appendChild(o);
+    }
+    sel.value = last;
+}
+
+function toggleCum() {
+    const panel = document.getElementById('cumPanel');
+    const btn = document.getElementById('cumToggleBtn');
+    const open = panel.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.querySelector('span').textContent = open ? '📊 Hide Cumulative YoY Report' : '📊 View Cumulative YoY Report';
+    if (open) { initCumControls(); setTimeout(renderCum, 50); }
+}
+
+function cumLineChart(id, labels, d25, d26, yFmt, tipFmt) {
+    if (cumCharts[id]) cumCharts[id].destroy();
+    cumCharts[id] = new Chart(document.getElementById(id).getContext('2d'), {
+        type: 'line',
+        data: { labels, datasets: [
+            { label: '2025', data: d25, borderColor: '#667eea', backgroundColor: '#667eea', borderWidth: 2.5, pointRadius: 3, tension: 0.2 },
+            { label: '2026', data: d26, borderColor: '#43c6ac', backgroundColor: '#43c6ac', borderWidth: 3, pointRadius: 4, tension: 0.2 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + tipFmt(c.parsed.y) } } },
+            scales: { y: { beginAtZero: true, ticks: { callback: yFmt } } } }
+    });
+}
+function cumGapChart(id, labels, gaps, yFmt, tipFmt) {
+    if (cumCharts[id]) cumCharts[id].destroy();
+    cumCharts[id] = new Chart(document.getElementById(id).getContext('2d'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: '2026 vs 2025', data: gaps, backgroundColor: gaps.map(g => g >= 0 ? '#22c55e' : '#ef4444'), borderRadius: 4 }] },
+        options: { responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => tipFmt(c.parsed.y) } } },
+            scales: { y: { ticks: { callback: yFmt } } } }
+    });
+}
+
+function renderCum() {
+    initCumControls();
+    const basis = document.getElementById('cumBasis').value;
+    const last = cumLast2026();
+    const thru = parseInt(document.getElementById('cumThrough').value, 10);
+    const labels = cumMonths.slice(0, last + 1);
+    let c25u = 0, c25r = 0, c26u = 0, c26r = 0;
+    const rows = [], cu25 = [], cu26 = [], cr25 = [], cr26 = [];
+    for (let i = 0; i <= last; i++) {
+        const a = cum2025Month(i, basis), b = cum2026Month(i);
+        c25u += a.u; c25r += a.r; c26u += b.u; c26r += b.r;
+        cu25.push(c25u); cu26.push(c26u); cr25.push(Math.round(c25r)); cr26.push(Math.round(c26r));
+        rows.push({ m: cumMonths[i], u25: c25u, u26: c26u, r25: c25r, r26: c26r });
+    }
+    // Charts (full 2025 line shown through the same months as 2026 for a like-for-like view)
+    cumLineChart('cumRevChart', labels, cr25, cr26, v => '$' + (v / 1e6).toFixed(1) + 'M', cumFmtMoney);
+    cumLineChart('cumUnitsChart', labels, cu25, cu26, v => v, v => v.toLocaleString('en-US') + ' units');
+    cumGapChart('cumGapChart', labels, rows.map(r => Math.round(r.r26 - r.r25)), v => (v < 0 ? '-' : '') + '$' + Math.abs(v / 1e6).toFixed(1) + 'M', cumFmtSigned);
+    cumGapChart('cumUnitsGapChart', labels, rows.map(r => r.u26 - r.u25), v => v, v => cumFmtSignedN(v) + ' units');
+
+    // KPIs through selected month
+    const t = rows[thru];
+    const thruName = cumMonths[thru];
+    const rd = t.r26 - t.r25, ud = t.u26 - t.u25;
+    const adv25 = t.u25 ? t.r25 / t.u25 : 0, adv26 = t.u26 ? t.r26 / t.u26 : 0;
+    const k = (label, val, sub, cls) => `<div class="cum-kpi"><div class="k-label">${label}</div><div class="k-val">${val}</div><div class="k-sub ${cls || ''}">${sub}</div></div>`;
+    document.getElementById('cumKpis').innerHTML =
+        k('2026 Revenue (Jan–' + thruName + ')', cumFmtMoney(t.r26), cumFmtSigned(rd) + ' (' + cumFmtPct(cumPct(t.r26, t.r25)) + ') vs 2025', cumCls(rd)) +
+        k('2025 Revenue (Jan–' + thruName + ')', cumFmtMoney(t.r25), basis === 'all' ? 'All 2025 sales' : 'Current reps only') +
+        k('2026 Units', t.u26.toLocaleString('en-US'), cumFmtSignedN(ud) + ' (' + cumFmtPct(cumPct(t.u26, t.u25)) + ') vs 2025', cumCls(ud)) +
+        k('2025 Units', t.u25.toLocaleString('en-US'), 'Same months') +
+        k('Avg Deal Value 2026', cumFmtMoney(adv26), cumFmtSigned(adv26 - adv25) + ' (' + cumFmtPct(cumPct(adv26, adv25)) + ') vs ' + cumFmtMoney(adv25), cumCls(adv26 - adv25));
+
+    // Month table
+    let h = '<thead><tr><th>Through</th><th>2025 Units</th><th>2026 Units</th><th>Δ Units</th><th>Δ %</th><th>2025 Revenue</th><th>2026 Revenue</th><th>Δ Revenue</th><th>Δ %</th><th>Avg Deal 2025</th><th>Avg Deal 2026</th><th>Δ %</th></tr></thead><tbody>';
+    rows.forEach((r, i) => {
+        const du = r.u26 - r.u25, dr = r.r26 - r.r25;
+        const a25 = r.u25 ? r.r25 / r.u25 : 0, a26 = r.u26 ? r.r26 / r.u26 : 0;
+        const ap = cumPct(a26, a25);
+        h += `<tr${i === thru ? ' class="cum-total"' : ''}><td>Jan–${r.m}</td><td>${r.u25.toLocaleString('en-US')}</td><td>${r.u26.toLocaleString('en-US')}</td>` +
+            `<td class="${cumCls(du)}">${cumFmtSignedN(du)}</td><td class="${cumCls(du)}">${cumFmtPct(cumPct(r.u26, r.u25))}</td>` +
+            `<td>${cumFmtMoney(r.r25)}</td><td>${cumFmtMoney(r.r26)}</td><td class="${cumCls(dr)}">${cumFmtSigned(dr)}</td><td class="${cumCls(dr)}">${cumFmtPct(cumPct(r.r26, r.r25))}</td>` +
+            `<td>${cumFmtMoney(a25)}</td><td>${cumFmtMoney(a26)}</td><td class="${cumCls(a26 - a25)}">${cumFmtPct(ap)}</td></tr>`;
+    });
+    document.getElementById('cumMonthTable').innerHTML = h + '</tbody>';
+
+    // Rep table through selected month
+    const cur = cumReps2026();
+    const names = [...new Set([...cur, ...Object.keys(cumData2025)])];
+    const repRows = names.map(n => {
+        const v = cumData2025[n] || { u: [], r: [] };
+        let u25 = 0, r25 = 0;
+        for (let i = 0; i <= thru; i++) { u25 += v.u[i] || 0; r25 += v.r[i] || 0; }
+        const b = cum2026Rep(n, thru);
+        return { n, cur: cur.has(n), u25, r25, u26: b.u, r26: b.r };
+    });
+    const active = repRows.filter(r => r.cur && (r.u25 || r.u26)).sort((a, b) => (b.r26 - b.r25) - (a.r26 - a.r25));
+    const gone = repRows.filter(r => !r.cur && r.u25);
+    const goneAgg = gone.reduce((a, r) => ({ u25: a.u25 + r.u25, r25: a.r25 + r.r25 }), { u25: 0, r25: 0 });
+    let rh = '<thead><tr><th>Rep</th><th>2025 Units</th><th>2026 Units</th><th>Δ Units</th><th>2025 Revenue</th><th>2026 Revenue</th><th>Δ Revenue</th><th>Δ %</th></tr></thead><tbody>';
+    const rowHtml = (label, u25, u26, r25, r26, cls) => {
+        const du = u26 - u25, dr = r26 - r25;
+        return `<tr class="${cls || ''}"><td>${label}</td><td>${u25.toLocaleString('en-US')}</td><td>${u26.toLocaleString('en-US')}</td><td class="${cumCls(du)}">${cumFmtSignedN(du)}</td>` +
+            `<td>${cumFmtMoney(r25)}</td><td>${cumFmtMoney(r26)}</td><td class="${cumCls(dr)}">${cumFmtSigned(dr)}</td><td class="${cumCls(dr)}">${cumFmtPct(cumPct(r26, r25))}</td></tr>`;
+    };
+    active.forEach(r => { rh += rowHtml(r.n, r.u25, r.u26, r.r25, r.r26); });
+    if (basis === 'all' && gone.length) rh += rowHtml('Departed reps (' + gone.length + ')', goneAgg.u25, 0, goneAgg.r25, 0, 'cum-muted');
+    const tu25 = active.reduce((s, r) => s + r.u25, 0) + (basis === 'all' ? goneAgg.u25 : 0);
+    const tr25 = active.reduce((s, r) => s + r.r25, 0) + (basis === 'all' ? goneAgg.r25 : 0);
+    const tu26 = active.reduce((s, r) => s + r.u26, 0), tr26 = active.reduce((s, r) => s + r.r26, 0);
+    rh += rowHtml('Team Total', tu25, tu26, tr25, tr26, 'cum-total');
+    document.getElementById('cumRepTable').innerHTML = rh + '</tbody>';
+    document.getElementById('cumRepTitle').textContent = 'By Rep — January through ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][thru];
+    document.getElementById('cumSub').textContent = '2026 vs. 2025 · running totals, same months compared · ' + (basis === 'all' ? 'all 2025 sales' : 'current reps only');
+    document.getElementById('cumNote').innerHTML =
+        'Revenue is platform ACV (gross, before clawbacks). 2025 figures come from the 2025 sales report by sold date. ' +
+        (basis === 'all' ? 'Departed reps are 2025 sellers no longer on the team, so company-total comparisons include their volume. Switch to “current reps only” to compare the same group of people.' : 'Only reps who appear in the 2026 data are counted in 2025.') +
+        ' Reps who were new in 2026 (e.g. Krissy Stafford) have little or no 2025 baseline for the same months.';
+}
 </script>
 </body>
 </html>
