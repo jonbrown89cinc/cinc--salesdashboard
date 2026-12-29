@@ -142,6 +142,135 @@
         tbody tr:hover { background-color: #f0f4ff; }
         tbody tr:last-child td { border-bottom: none; }
 
+        th.sortable { cursor: pointer; user-select: none; }
+        th.sortable:hover { color: var(--gold-300); }
+        th.sortable .sort-arrow { display: inline-block; width: 12px; margin-left: 3px; font-size: 9px; }
+
+
+        /* ── Visual refresh: KPI band, top-3 band, quota bars, avatars, sticky header ── */
+        .container .stats-footer { display: none; }  /* values now shown in the KPI band above the table */
+        .kpi-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border-bottom: 1px solid var(--border); }
+        .kpi { padding: 18px 24px 16px; border-right: 1px solid var(--border-light); }
+        .kpi:last-child { border-right: none; }
+        .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+        .kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--navy-800); margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+        .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+        .kpi-sub .lost { color: var(--red); font-weight: 600; }
+        .kpi-hero .kpi-value { color: var(--gold-500); }
+        .podium { display: none; grid-template-columns: repeat(3, 1fr); background: var(--navy-800); border-bottom: 2px solid var(--gold-500); }
+        .podium.show { display: grid; }
+        .pod { padding: 18px 28px; display: flex; align-items: center; gap: 16px; border-right: 1px solid rgba(255,255,255,0.08); }
+        .pod:last-child { border-right: none; }
+        .pod-rank { font-size: 44px; font-weight: 900; letter-spacing: -2px; line-height: 1; min-width: 34px; }
+        .pod-1 .pod-rank { color: var(--gold-400); }
+        .pod-2 .pod-rank { color: #aeb9cb; }
+        .pod-3 .pod-rank { color: #c98a52; }
+        .pod-info { min-width: 0; }
+        .pod-name { color: var(--white); font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pod-metric { color: var(--gold-300); font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+        .pod-metric small { color: rgba(255,255,255,0.55); font-size: 11.5px; font-weight: 500; letter-spacing: 0; margin-left: 6px; }
+        .table-container { max-height: 74vh; overflow: auto; }
+        .table-container thead th { position: sticky; top: 0; z-index: 2; background: var(--navy-800); box-shadow: inset 0 -2px 0 var(--gold-500); }
+        td { border-bottom-color: #f1f3f9; padding-top: 13px; padding-bottom: 13px; }
+        .name-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+        .avatar { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; color: var(--white); flex-shrink: 0; letter-spacing: 0.3px; }
+        .q-wrap { min-width: 96px; }
+        .q-bar { position: relative; height: 6px; background: #e6eaf3; border-radius: 3px; margin-top: 5px; overflow: visible; }
+        .q-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--gold-500); }
+        .q-fill.hit { background: var(--green); }
+        .q-mark { position: absolute; left: 80%; top: -3px; bottom: -3px; width: 2px; background: var(--navy-600); border-radius: 1px; }
+        .gn-bar { display: flex; height: 4px; width: 70px; border-radius: 2px; overflow: hidden; background: #e6eaf3; margin-top: 5px; }
+        .gn-net { background: var(--navy-500); }
+        .gn-lost { background: var(--red); }
+        @media (max-width: 900px) {
+            .podium.show { grid-template-columns: 1fr; }
+            .pod { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 12px 20px; }
+            .kpi { padding: 12px 16px; }
+            .kpi-value { font-size: 24px; }
+        }
+
+
+        /* ── Softer role badges ── */
+        .role-badge { border-radius: 999px; padding: 3px 11px; }
+        .role-badge.role-NAE { background: #e9edf6; color: #2e4270; border: none; }
+        .role-badge.role-SAE { background: #f6edd6; color: #7a5c1e; border: none; }
+        .role-badge.role-AE  { background: #e2f0ee; color: #2f6f6a; border: none; }
+
+        /* ── Theme toggle ── */
+        .theme-bar { display: flex; justify-content: flex-end; margin-bottom: -4px; }
+        .theme-toggle { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .theme-toggle:hover { border-color: var(--gold-500); color: var(--text-primary); }
+        .theme-toggle:focus-visible, th.sortable:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+
+        /* ── Phone cards ── */
+        .rep-cards { display: none; padding: 12px; }
+        .rep-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+        .rc-head { display: flex; align-items: center; gap: 10px; }
+        .rc-rank { font-weight: 800; color: var(--navy-500); min-width: 26px; }
+        .rc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 12px; }
+        .rc-wide { grid-column: 1 / -1; }
+        .rc-label { font-size: 11px; color: var(--text-muted); }
+        .rc-val { font-size: 16px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+        .mobile-sort { display: none; align-items: center; gap: 8px; }
+        .mobile-sort button { background: var(--surface); border: 1.5px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; cursor: pointer; color: var(--text-primary); }
+        @media (max-width: 700px) {
+            .table-container { display: none; }
+            .rep-cards { display: block; }
+            .mobile-sort { display: flex; }
+        }
+
+
+        /* ── Rule exceptions (audit) panel ── */
+        .audit-btn { margin-right: 8px; }
+        .theme-bar { gap: 0; }
+        .audit-overlay { position: fixed; inset: 0; background: rgba(6,10,22,0.62); display: none; align-items: flex-start; justify-content: center; padding: 5vh 16px; z-index: 100; overflow-y: auto; }
+        .audit-overlay.open { display: flex; }
+        .audit-panel { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); border-radius: 12px; width: min(1020px, 100%); box-shadow: var(--shadow-lg); overflow: hidden; }
+        .audit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 14px; border-bottom: 2px solid var(--gold-500); background: var(--header-grad); color: var(--white); }
+        .audit-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+        .audit-head p { font-size: 12.5px; color: rgba(255,255,255,0.7); margin-top: 4px; max-width: 70ch; }
+        .audit-close { background: transparent; border: 1px solid rgba(255,255,255,0.35); color: var(--white); border-radius: 8px; padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+        .audit-close:hover { border-color: var(--gold-400); }
+        .audit-body { padding: 4px 8px 12px; overflow-x: auto; }
+        .audit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .audit-table th { text-align: left; padding: 10px 14px; font-size: 12px; font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--surface); }
+        .audit-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.45; }
+        .audit-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+        .audit-table th.num { text-align: right; }
+        .audit-rep { font-weight: 700; }
+        .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .chip-ok { background: #e2f0e4; color: #1f6b34; }
+        .chip-assumed { background: #fbefc9; color: #8a5a00; }
+        body.dark .chip-ok { background: #17342a; color: #6fd39a; }
+        body.dark .chip-assumed { background: #3a2f14; color: #e0bc6a; }
+        .audit-foot { padding: 10px 24px 16px; font-size: 12px; color: var(--text-muted); }
+
+        /* ── Dark mode ── */
+        body.dark { --bg: #0a0f1e; --surface: #111a30; --off-white: #0e1527; --border: #25304b; --border-light: #1b2640;
+            --text-primary: #e8edf7; --text-secondary: #aab5cc; --text-muted: #7f8cab; --gold-100: #2a2412; }
+        body.dark tbody tr:hover { background-color: #17213a; }
+        body.dark td { border-bottom-color: var(--border-light); }
+        body.dark .q-bar, body.dark .gn-bar { background: #25304b; }
+        body.dark .avatar { box-shadow: 0 0 0 1.5px rgba(255,255,255,0.22); }
+        body.dark .gn-net { background: #7da0e8; }
+        body.dark .q-mark { background: #cbd5ea; }
+        body.dark .role-badge.role-NAE { background: #1c2a47; color: #9db6e8; }
+        body.dark .role-badge.role-SAE { background: #3a2f14; color: #e0bc6a; }
+        body.dark .role-badge.role-AE  { background: #163532; color: #7fd1c6; }
+        body.dark .rep-name, body.dark .kpi-value, body.dark .chart-section h2, body.dark .cum-section-title, body.dark .cum-kpi .k-val { color: #e8edf7; }
+        body.dark .kpi-hero .kpi-value { color: var(--gold-400); }
+        body.dark .rank-num, body.dark .rc-rank { color: #8fa3cf; }
+        body.dark .currency { color: #5fd39a; }
+        body.dark .close-high { color: #4ade80; } body.dark .close-mid { color: #fbbf24; } body.dark .close-low { color: #f87171; }
+        body.dark .plat-zero { color: #3a4560; } body.dark .plat-count { color: #aab5cc; }
+        body.dark .highlight-top3 { background: linear-gradient(90deg, rgba(201,168,76,0.14) 0%, transparent 50%); }
+        body.dark .highlight-top3:hover { background: linear-gradient(90deg, rgba(201,168,76,0.22) 0%, #17213a 60%) !important; }
+        body.dark .controls select, body.dark .trend-controls select { background-color: #0a0f1e; color: var(--text-primary); border-color: var(--border);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23aab5cc' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+        body.dark .cum-table tr.cum-total td { background: var(--gold-100); }
+        body.dark .cum-table tr.cum-muted td { color: #8a96b3; }
+        body.dark .controls input[type=checkbox], body.dark #showFormer2026, body.dark #showFormer2025 { accent-color: var(--gold-500); }
+
         /* rank colors */
         .rank-1 .rank-num { color: var(--gold-500); }
         .rank-2 .rank-num { color: #94a3b8; }
@@ -356,6 +485,8 @@
 <body>
 <div class="dashboard-wrapper">
 
+    <div class="theme-bar"><button class="theme-toggle audit-btn" id="auditBtn" onclick="openAudit()">Rule exceptions</button><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-pressed="false">Dark mode</button></div>
+
     <!-- 2026 DASHBOARD -->
     <div class="container">
         <div class="header">
@@ -366,6 +497,7 @@
             </div>
             <div class="header-badge">2026 YTD</div>
         </div>
+        <div class="kpi-band" id="kpi2026"></div>
         <div class="controls">
             <div class="controls-group">
                 <label for="month2026">Period:</label>
@@ -380,52 +512,32 @@
                     <option value="2026_Aug">August 2026</option>
                     <option value="2026_Sep">September 2026</option>
                     <option value="2026_Oct">October 2026</option>
-                    <option value="2026_Nov" selected>November 2026</option>
+                    <option value="2026_Nov">November 2026</option>
                     <option disabled>──────────────</option>
                     <option value="2026_Q1">Q1 2026 (Jan–Mar)</option>
                     <option value="2026_Q2">Q2 2026 (Apr–Jun)</option>
                     <option value="2026_Q3">Q3 2026 (Jul–Sep)</option>
                     <option value="2026_Q4">Q4 2026 (Oct–Nov QTD)</option>
                     <option value="2026_H1">H1 2026 (Jan–Jun)</option>
-                    <option value="2026_YTD">YTD 2026 (Jan–Nov)</option>
+                    <option value="2026_YTD" selected>YTD 2026 (Jan–Nov)</option>
                 </select>
             </div>
-            <div class="controls-group">
-                <label for="sortBy2026">Sort By:</label>
-                <select id="sortBy2026" onchange="renderDashboard('2026')">
-                    <option value="Avg_ACV">Average ACV (Default)</option>
-                    <option value="Total_Revenue">Total Revenue</option>
-                    <option value="Total_Units">Total Units Sold (Gross)</option>
-                    <option value="Net_Units">Net Units Sold</option>
-                    <option value="Quota_Pct">% to Quota</option>
-                    <option value="Avg_MRR">Average MRR</option>
-                    <option value="Avg_Setup_Fee">Average Setup Fee</option>
-                    <option value="Close_Rate">Close Rate</option>
-                    <option value="Solo">Solo Units</option>
-                    <option value="Ramp">Ramp Units</option>
-                    <option value="Pro">Pro Units</option>
-                    <option value="Select">Select Units</option>
-                    <option value="Prime">Prime Units</option>
-                </select>
-            </div>
+            <div class="controls-group mobile-sort"><label for="msel2026">Sort by:</label><select id="msel2026" onchange="setSort('2026', this.value)"><option value="Avg_ACV">Avg ACV</option><option value="Total_Units">Gross units</option><option value="Net_Units">Net units</option><option value="Quota_Pct">% to quota</option><option value="Close_Rate">Close rate</option><option value="Total_Revenue">Total revenue</option><option value="Avg_MRR">Avg MRR</option><option value="Avg_Setup_Fee">Avg setup fee</option><option value="Appts">Appointments</option><option value="Sales_Rep_Name">Rep name</option><option value="Role">Role</option></select><button id="mdir2026" onclick="flipSort('2026')" aria-label="Reverse sort order">▼</button></div>
             <div class="controls-group">
                 <label for="showFormer2026" style="cursor:pointer;">Show former reps:</label>
                 <input type="checkbox" id="showFormer2026" onchange="renderDashboard('2026')" style="width:16px;height:16px;cursor:pointer;">
             </div>
         </div>
+        <div class="podium" id="podium2026"></div>
         <div class="table-container">
             <table>
                 <thead>
-                    <tr>
-                        <th>#</th><th>Role</th><th>Sales Rep</th><th title="All units sold">Gross Units</th><th title="Gross units minus deals on the 90 Day Churn and Launch Abort Clawbacks tabs">Net Units</th><th title="Units sold in quota months divided by quota (leave, start dates and role changes adjusted)">% to Quota</th>
-                        <th>Solo</th><th>Ramp</th><th>Pro</th><th>Select</th><th>Prime</th>
-                        <th>Appts</th><th>Close Rate</th>
-                        <th>Avg ACV</th><th>Avg MRR</th><th>Avg Setup</th><th>Total Revenue</th>
-                    </tr>
+                    <tr id="head2026"><th>#</th><th class="sortable" data-key="Role" title="Click to sort" onclick="setSort('2026','Role')">Role<span class="sort-arrow"></span></th><th class="sortable" data-key="Sales_Rep_Name" title="Click to sort" onclick="setSort('2026','Sales_Rep_Name')">Sales Rep<span class="sort-arrow"></span></th><th class="sortable" data-key="Total_Units" title="All units sold" onclick="setSort('2026','Total_Units')">Gross Units<span class="sort-arrow"></span></th><th class="sortable" data-key="Net_Units" title="Gross units minus churned / aborted deals" onclick="setSort('2026','Net_Units')">Net Units<span class="sort-arrow"></span></th><th class="sortable" data-key="Quota_Pct" title="Units sold in quota months divided by quota" onclick="setSort('2026','Quota_Pct')">% to Quota<span class="sort-arrow"></span></th><th class="sortable" data-key="Solo" title="Click to sort" onclick="setSort('2026','Solo')">Solo<span class="sort-arrow"></span></th><th class="sortable" data-key="Ramp" title="Click to sort" onclick="setSort('2026','Ramp')">Ramp<span class="sort-arrow"></span></th><th class="sortable" data-key="Pro" title="Click to sort" onclick="setSort('2026','Pro')">Pro<span class="sort-arrow"></span></th><th class="sortable" data-key="Select" title="Click to sort" onclick="setSort('2026','Select')">Select<span class="sort-arrow"></span></th><th class="sortable" data-key="Prime" title="Click to sort" onclick="setSort('2026','Prime')">Prime<span class="sort-arrow"></span></th><th class="sortable" data-key="Appts" title="Click to sort" onclick="setSort('2026','Appts')">Appts<span class="sort-arrow"></span></th><th class="sortable" data-key="Close_Rate" title="Click to sort" onclick="setSort('2026','Close_Rate')">Close Rate<span class="sort-arrow"></span></th><th class="sortable" data-key="Avg_ACV" title="Click to sort" onclick="setSort('2026','Avg_ACV')">Avg ACV<span class="sort-arrow"></span></th><th class="sortable" data-key="Avg_MRR" title="Click to sort" onclick="setSort('2026','Avg_MRR')">Avg MRR<span class="sort-arrow"></span></th><th class="sortable" data-key="Avg_Setup_Fee" title="Click to sort" onclick="setSort('2026','Avg_Setup_Fee')">Avg Setup<span class="sort-arrow"></span></th><th class="sortable" data-key="Total_Revenue" title="Click to sort" onclick="setSort('2026','Total_Revenue')">Total Revenue<span class="sort-arrow"></span></th></tr>
                 </thead>
                 <tbody id="tableBody2026"></tbody>
             </table>
         </div>
+        <div class="rep-cards" id="cards2026"></div>
         <div style="padding:8px 28px;font-size:11px;color:#6b7280;border-top:1px solid var(--border-light);">Net Units = gross units minus deals on the 90 Day Churn and Launch Abort Clawbacks tabs (red = deals lost); recent months may not have fully matured. % to Quota = units in quota months ÷ quota (NAE 14, SAE 12, AE 10 per month), adjusted for leave, start dates and role changes; reps no longer on the team show —.</div>
         <div style="padding: 10px 28px; background: var(--off-white); border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
             <button class="trend-toggle-btn" id="cumToggleBtn" onclick="toggleCum()">
@@ -562,43 +674,25 @@
             </div>
             <div class="header-badge">2025 Full Year</div>
         </div>
+        <div class="kpi-band" id="kpi2025"></div>
         <div class="controls">
-            <div class="controls-group">
-                <label for="sortBy2025">Sort By:</label>
-                <select id="sortBy2025" onchange="renderDashboard('2025')">
-                    <option value="Avg_ACV">Average ACV (Default)</option>
-                    <option value="Total_Revenue">Total Revenue</option>
-                    <option value="Total_Units">Total Units Sold (Gross)</option>
-                    <option value="Net_Units">Net Units Sold</option>
-                    <option value="Quota_Pct">% to Quota</option>
-                    <option value="Avg_MRR">Average MRR</option>
-                    <option value="Avg_Setup_Fee">Average Setup Fee</option>
-                    <option value="Solo">Solo Units</option>
-                    <option value="Ramp">Ramp Units</option>
-                    <option value="Pro">Pro Units</option>
-                    <option value="Select">Select Units</option>
-                    <option value="Prime">Prime Units</option>
-                </select>
-            </div>
+            <div class="controls-group mobile-sort"><label for="msel2025">Sort by:</label><select id="msel2025" onchange="setSort('2025', this.value)"><option value="Avg_ACV">Avg ACV</option><option value="Total_Units">Gross units</option><option value="Net_Units">Net units</option><option value="Quota_Pct">% to quota</option><option value="Close_Rate">Close rate</option><option value="Total_Revenue">Total revenue</option><option value="Avg_MRR">Avg MRR</option><option value="Avg_Setup_Fee">Avg setup fee</option><option value="Appts">Appointments</option><option value="Sales_Rep_Name">Rep name</option><option value="Role">Role</option></select><button id="mdir2025" onclick="flipSort('2025')" aria-label="Reverse sort order">▼</button></div>
             <div class="controls-group">
                 <label for="showFormer2025" style="cursor:pointer;">Show former reps:</label>
                 <input type="checkbox" id="showFormer2025" onchange="renderDashboard('2025')" style="width:16px;height:16px;cursor:pointer;">
             </div>
         </div>
+        <div class="podium" id="podium2025"></div>
         <div class="table-container">
             <table>
                 <thead>
-                    <tr>
-                        <th>#</th><th>Role</th><th>Sales Rep</th><th title="All units sold">Gross Units</th><th title="Gross units minus deals on the 2025 90 Day Churn and Launch Abort Clawbacks tabs">Net Units</th><th title="Units sold in quota months divided by quota (start dates adjusted)">% to Quota</th>
-                        <th>Solo</th><th>Ramp</th><th>Pro</th><th>Select</th><th>Prime</th>
-                        <th>Appts</th><th>Close Rate</th>
-                        <th>Avg ACV</th><th>Avg MRR</th><th>Avg Setup</th><th>Total Revenue</th>
-                    </tr>
+                    <tr id="head2025"><th>#</th><th class="sortable" data-key="Role" title="Click to sort" onclick="setSort('2025','Role')">Role<span class="sort-arrow"></span></th><th class="sortable" data-key="Sales_Rep_Name" title="Click to sort" onclick="setSort('2025','Sales_Rep_Name')">Sales Rep<span class="sort-arrow"></span></th><th class="sortable" data-key="Total_Units" title="All units sold" onclick="setSort('2025','Total_Units')">Gross Units<span class="sort-arrow"></span></th><th class="sortable" data-key="Net_Units" title="Gross units minus churned / aborted deals" onclick="setSort('2025','Net_Units')">Net Units<span class="sort-arrow"></span></th><th class="sortable" data-key="Quota_Pct" title="Units sold in quota months divided by quota" onclick="setSort('2025','Quota_Pct')">% to Quota<span class="sort-arrow"></span></th><th class="sortable" data-key="Solo" title="Click to sort" onclick="setSort('2025','Solo')">Solo<span class="sort-arrow"></span></th><th class="sortable" data-key="Ramp" title="Click to sort" onclick="setSort('2025','Ramp')">Ramp<span class="sort-arrow"></span></th><th class="sortable" data-key="Pro" title="Click to sort" onclick="setSort('2025','Pro')">Pro<span class="sort-arrow"></span></th><th class="sortable" data-key="Select" title="Click to sort" onclick="setSort('2025','Select')">Select<span class="sort-arrow"></span></th><th class="sortable" data-key="Prime" title="Click to sort" onclick="setSort('2025','Prime')">Prime<span class="sort-arrow"></span></th><th class="sortable" data-key="Appts" title="Click to sort" onclick="setSort('2025','Appts')">Appts<span class="sort-arrow"></span></th><th class="sortable" data-key="Close_Rate" title="Click to sort" onclick="setSort('2025','Close_Rate')">Close Rate<span class="sort-arrow"></span></th><th class="sortable" data-key="Avg_ACV" title="Click to sort" onclick="setSort('2025','Avg_ACV')">Avg ACV<span class="sort-arrow"></span></th><th class="sortable" data-key="Avg_MRR" title="Click to sort" onclick="setSort('2025','Avg_MRR')">Avg MRR<span class="sort-arrow"></span></th><th class="sortable" data-key="Avg_Setup_Fee" title="Click to sort" onclick="setSort('2025','Avg_Setup_Fee')">Avg Setup<span class="sort-arrow"></span></th><th class="sortable" data-key="Total_Revenue" title="Click to sort" onclick="setSort('2025','Total_Revenue')">Total Revenue<span class="sort-arrow"></span></th></tr>
                 </thead>
                 <tbody id="tableBody2025"></tbody>
             </table>
         </div>
-        <div style="padding:8px 28px;font-size:11px;color:#6b7280;border-top:1px solid var(--border-light);">Net Units = gross units minus 2025 deals on the 90 Day Churn and Launch Abort Clawbacks tabs (red = deals lost). % to Quota = units sold ÷ quota (NAE 14, SAE 12, AE 10 per month) from each rep's first 2025 sale month; reps no longer on the team show —.</div>
+        <div class="rep-cards" id="cards2025"></div>
+        <div style="padding:8px 28px;font-size:11px;color:#6b7280;border-top:1px solid var(--border-light);">Net Units = gross units minus 2025 deals on the 2025 and 2026 90 Day Churn and Launch Abort Clawbacks tabs (red = deals lost). % to Quota = units sold ÷ quota (NAE 14, SAE 12, AE 10 per month) from each rep's first 2025 sale month; reps no longer on the team show —.</div>
         <div class="stats-footer">
             <div class="stat-box"><div class="stat-label">Total Units Sold</div><div class="stat-value" id="totalUnits2025">—</div></div>
             <div class="stat-box"><div class="stat-label">Net Units Sold</div><div class="stat-value" id="netUnits2025">—</div></div>
@@ -613,6 +707,17 @@
 </div>
 
 
+<div class="audit-overlay" id="auditOverlay" onclick="if(event.target===this)closeAudit()">
+    <div class="audit-panel" role="dialog" aria-modal="true" aria-labelledby="auditTitle">
+        <div class="audit-head">
+            <div><h2 id="auditTitle">Rule exceptions</h2>
+            <p>Manual adjustments made to this report, and whether each is confirmed. Quotas are NAE 14, SAE 12, AE 10 units per month.</p></div>
+            <button class="audit-close" id="auditClose" onclick="closeAudit()">Close</button>
+        </div>
+        <div class="audit-body"><table class="audit-table"><thead><tr><th>Rep</th><th>Exception</th><th>What changed</th><th class="num">Quota applied</th><th class="num">Standard quota</th><th>Status</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+        <div class="audit-foot">Standard quota = the rep's current-role monthly quota for Jan–Nov, with no exceptions. Where numbers conflict, the commission workbooks are the source of truth.</div>
+    </div>
+</div>
 <script>
     const datasets = {
         '2025': [
@@ -867,12 +972,13 @@
     // quotaByMonth: monthly unit quota (role quota x leave factor). A month is absent when the rep had no quota
     // (not on team, on leave, etc.); units sold in those months are left out of % to quota.
     // NAE 14 / SAE 12 / AE 10. Nate AE Jan-Sep, SAE Oct+. Gordon off Feb-Apr. Tricia on leave May-Jul.
-    // Stephen leave = Sep (0) + half of Oct (7). Krissy quota starts June.
-    const quotaByMonth = {"Suzanne McLean":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Just Frierson":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Nathaniel McCormick":{"2026_Jan":10,"2026_Feb":10,"2026_Mar":10,"2026_Apr":10,"2026_May":10,"2026_Jun":10,"2026_Jul":10,"2026_Aug":10,"2026_Sep":10,"2026_Oct":12,"2026_Nov":12},"Mitch Baldwin":{"2026_Jan":12,"2026_Feb":12,"2026_Mar":12,"2026_Apr":12,"2026_May":12,"2026_Jun":12,"2026_Jul":12,"2026_Aug":12,"2026_Sep":12,"2026_Oct":12,"2026_Nov":12},"Gordon Black":{"2026_Jan":12,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Tricia Sandberg":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Ross Wheeler":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Stephen Kessler":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Oct":7.0,"2026_Nov":14},"Krissy Stafford":{"2026_Jun":10,"2026_Jul":10,"2026_Aug":10,"2026_Sep":10,"2026_Oct":10,"2026_Nov":10},"Dave McGinley":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Austin Owen":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14}};
-    // 2025 (full year): same definitions. netLost25 = 2025 sales later found on the 2025 90 Day Churn / Launch Abort tabs.
+    // Stephen leave = Sep (0) + half of Oct (7). Krissy (AE): quota 7/month Jan-Jun (outbound AE); joined JB's team in Jul at 10/month.
+    const quotaByMonth = {"Suzanne McLean":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Just Frierson":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Nathaniel McCormick":{"2026_Jan":10,"2026_Feb":10,"2026_Mar":10,"2026_Apr":10,"2026_May":10,"2026_Jun":10,"2026_Jul":10,"2026_Aug":10,"2026_Sep":10,"2026_Oct":12,"2026_Nov":12},"Mitch Baldwin":{"2026_Jan":12,"2026_Feb":12,"2026_Mar":12,"2026_Apr":12,"2026_May":12,"2026_Jun":12,"2026_Jul":12,"2026_Aug":12,"2026_Sep":12,"2026_Oct":12,"2026_Nov":12},"Gordon Black":{"2026_Jan":12,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Tricia Sandberg":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Ross Wheeler":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Stephen Kessler":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Oct":7.0,"2026_Nov":14},"Krissy Stafford":{"2026_Jan":7,"2026_Feb":7,"2026_Mar":7,"2026_Apr":7,"2026_May":7,"2026_Jun":7,"2026_Jul":10,"2026_Aug":10,"2026_Sep":10,"2026_Oct":10,"2026_Nov":10},"Dave McGinley":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14},"Austin Owen":{"2026_Jan":14,"2026_Feb":14,"2026_Mar":14,"2026_Apr":14,"2026_May":14,"2026_Jun":14,"2026_Jul":14,"2026_Aug":14,"2026_Sep":14,"2026_Oct":14,"2026_Nov":14}};
+    // 2025 (full year): same definitions. netLost25 = 2025 sales later found on the 2025 and 2026 90 Day Churn / Launch Abort tabs
+    // (the 2026 tabs pick up late-2025 deals, mainly Sep-Dec, that churned or aborted after the 2025 report).
     // quota25: quota = role quota (NAE 14 / SAE 12 / AE 10) x months from the rep's first 2025 sale through December
     // (start month inferred from first sale; confirm; Krissy AE), QUnits = units sold in those months. Reps no longer on the team are omitted.
-    const netLost25 = {"Austin Owen":21,"Suzanne McLean":4,"Evan Burns":2,"Mitch Baldwin":9,"Gordon Black":6,"Just Frierson":19,"Stephen Kessler":18,"Janelle Keller":5,"Tricia Sandberg":11,"Kevin Hoehn":13,"Dave McGinley":2,"Trey Carrion":5,"Nathaniel McCormick":3,"Chuck Crosby":7,"Ross Wheeler":8,"Mark Presley":1};
+    const netLost25 = {"Austin Owen":26,"Suzanne McLean":6,"Evan Burns":2,"Mitch Baldwin":11,"Gordon Black":7,"Just Frierson":21,"Tricia Sandberg":14,"Kevin Hoehn":16,"Stephen Kessler":21,"Janelle Keller":5,"Dave McGinley":2,"Trey Carrion":9,"Nathaniel McCormick":5,"Chuck Crosby":7,"Ross Wheeler":8,"Mark Presley":1};
     const quota25 = {"Austin Owen":{"Quota":168,"QUnits":128},"Dave McGinley":{"Quota":70,"QUnits":20},"Gordon Black":{"Quota":144,"QUnits":118},"Just Frierson":{"Quota":168,"QUnits":172},"Krissy Stafford":{"Quota":30,"QUnits":12},"Mitch Baldwin":{"Quota":144,"QUnits":137},"Nathaniel McCormick":{"Quota":70,"QUnits":39},"Ross Wheeler":{"Quota":168,"QUnits":124},"Stephen Kessler":{"Quota":168,"QUnits":136},"Suzanne McLean":{"Quota":154,"QUnits":128},"Tricia Sandberg":{"Quota":168,"QUnits":172}};
     const currentReps = ['Austin Owen', 'Dave McGinley', 'Gordon Black', 'Just Frierson', 'Krissy Stafford', 'Mitch Baldwin',
         'Nathaniel McCormick', 'Ross Wheeler', 'Stephen Kessler', 'Suzanne McLean', 'Tricia Sandberg'];
@@ -971,18 +1077,119 @@
 
     function get2026Data() {
         const sel = document.getElementById('month2026');
-        const key = sel ? sel.value : '2026_Nov';
+        const key = sel ? sel.value : '2026_YTD';
         if (cumulativePeriods[key]) return buildCumulative(cumulativePeriods[key]);
-        return datasets2026[key] || datasets2026['2026_Nov'];
+        return datasets2026[key] || datasets2026['2026_YTD'] || datasets2026['2026_Nov'];
     }
 
     function get2026Key() {
         const sel = document.getElementById('month2026');
-        return sel ? sel.value : '2026_Nov';
+        return sel ? sel.value : '2026_YTD';
     }
 
-    function renderDashboard(year) {
-        const sortBy = document.getElementById('sortBy' + year).value;
+    // ── Visual helpers ──
+    const avatarPalette = ['#1e2d4a', '#2e4270', '#7a5c1e', '#2f6f6a', '#5b3f7a', '#8a3b3b', '#3b5f8a', '#4d6b3a'];
+    function initials(n) { const p = n.trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
+    function avatarColor(n) { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return avatarPalette[h % avatarPalette.length]; }
+    const colLabels = { Total_Units: 'Gross units', Net_Units: 'Net units', Quota_Pct: '% to quota', Solo: 'Solo units', Ramp: 'Ramp units', Pro: 'Pro units',
+        Select: 'Select units', Prime: 'Prime units', Appts: 'Appointments', Close_Rate: 'Close rate', Avg_ACV: 'Avg ACV', Avg_MRR: 'Avg MRR',
+        Avg_Setup_Fee: 'Avg setup fee', Total_Revenue: 'Total revenue' };
+    function fmtMetric(key, v) {
+        if (key === 'Quota_Pct') return (v * 100).toFixed(1) + '%';
+        if (key === 'Close_Rate') return Math.round(v * 100) + '%';
+        if (key === 'Total_Revenue') return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + Math.round(v).toLocaleString('en-US');
+        if (key === 'Avg_ACV' || key === 'Avg_MRR' || key === 'Avg_Setup_Fee') return '$' + Math.round(v).toLocaleString('en-US');
+        return String(v);
+    }
+    function compactMoney(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + Math.round(v).toLocaleString('en-US'); }
+    function renderKpis(year, data) {
+        const box = document.getElementById('kpi' + year); if (!box) return;
+        const txt = id => { const e = document.getElementById(id + year); return e ? e.textContent : '—'; };
+        const gross = data.reduce((s, r) => s + r.Total_Units, 0), net = data.reduce((s, r) => s + r.Net_Units, 0);
+        const lost = gross - net, tq = data.reduce((s, r) => s + r.Quota, 0), tqu = data.reduce((s, r) => s + r.Quota_Units, 0);
+        const rev = data.reduce((s, r) => s + r.Total_Revenue, 0);
+        const k = (label, value, sub, cls) => `<div class="kpi ${cls || ''}"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div>`;
+        box.innerHTML =
+            k('Gross units', gross > 0 ? gross.toLocaleString('en-US') : '—', data.length + ' reps shown') +
+            k('Net units', gross > 0 ? net.toLocaleString('en-US') : '—', lost > 0 ? `<span class="lost">${lost} lost</span> to churn or aborts (${(net / gross * 100).toFixed(0)}% kept)` : 'No churn or aborts recorded') +
+            k('Team % to quota', tq > 0 ? (tqu / tq * 100).toFixed(1) + '%' : '—', tq > 0 ? `${tqu.toLocaleString('en-US')} units vs ${tq.toLocaleString('en-US')} quota` : 'No quota in this view', 'kpi-hero') +
+            k('Close rate', txt('teamCloseRate'), year === '2026' ? 'Gifted deals excluded' : 'Units per appointment') +
+            k('Total revenue', data.length ? compactMoney(rev) : '—', 'Platform ACV') +
+            k('Avg ACV', txt('avgACV'), 'Team average');
+    }
+    function renderPodium(year, sorted, sortKey, show, sortVal) {
+        const box = document.getElementById('podium' + year); if (!box) return;
+        const top = sorted.slice(0, 3).filter(r => sortVal(r) !== null);
+        if (!show || top.length < 3) { box.className = 'podium'; box.innerHTML = ''; return; }
+        box.className = 'podium show';
+        box.innerHTML = top.map((r, i) => `<div class="pod pod-${i + 1}"><div class="pod-rank">${i + 1}</div><div class="pod-info"><div class="pod-name">${r.Sales_Rep_Name}</div><div class="pod-metric">${fmtMetric(sortKey, sortVal(r))}<small>${colLabels[sortKey] || ''}</small></div></div></div>`).join('');
+    }
+
+    function repCard(rep, i, closeRateDisplay) {
+        const lost = rep.Lost_Units > 0 ? ` <span style="color:#b91c1c;font-size:11px;font-weight:600;">(−${rep.Lost_Units})</span>` : '';
+        const q = rep.Quota_Pct === null ? '<span class="plat-zero">—</span>' :
+            `<strong>${(rep.Quota_Pct * 100).toFixed(1)}%</strong><div class="q-bar"><span class="q-fill${rep.Quota_Pct >= 1 ? ' hit' : ''}" style="width:${Math.min(rep.Quota_Pct, 1.25) / 1.25 * 100}%"></span><i class="q-mark"></i></div>`;
+        return `<div class="rep-card"><div class="rc-head"><span class="rc-rank">#${i + 1}</span><span class="avatar" style="background:${avatarColor(rep.Sales_Rep_Name)}">${initials(rep.Sales_Rep_Name)}</span><span class="rep-name">${rep.Sales_Rep_Name}</span><span class="role-badge role-${rep.Role}" style="margin-left:auto">${rep.Role}</span></div>
+            <div class="rc-grid">
+              <div><div class="rc-label">Gross units</div><div class="rc-val">${rep.Total_Units}</div></div>
+              <div><div class="rc-label">Net units</div><div class="rc-val">${rep.Net_Units}${lost}</div></div>
+              <div class="rc-wide"><div class="rc-label">% to quota</div><div class="rc-val">${q}</div></div>
+              <div><div class="rc-label">Close rate</div><div class="rc-val">${closeRateDisplay}</div></div>
+              <div><div class="rc-label">Avg ACV</div><div class="rc-val">${fmtMetric('Avg_ACV', rep.Avg_ACV)}</div></div>
+              <div class="rc-wide"><div class="rc-label">Total revenue</div><div class="rc-val">${fmtMetric('Total_Revenue', rep.Total_Revenue)}</div></div>
+            </div></div>`;
+    }
+    function flipSort(year) { sortState[year].dir = sortState[year].dir === 'desc' ? 'asc' : 'desc'; renderDashboard(year, true); }
+    // ── Rule exceptions (neutral wording: no dates or reasons) ──
+    const auditRows = [
+        { rep: 'Nathaniel McCormick', type: 'Role change', detail: 'Moved from AE to SAE during the year; quota follows the role in each month.', q: 114, std: 132, ok: true },
+        { rep: 'Gordon Black', type: 'Role change, time off the team', detail: 'Not on the team for part of the year (no quota those months); role changed on return.', q: 110, std: 154, ok: true },
+        { rep: 'Tricia Sandberg', type: 'Approved time away', detail: 'No quota for the period; units sold in it are left out of % to quota.', q: 112, std: 154, ok: true },
+        { rep: 'Stephen Kessler', type: 'Approved time away', detail: 'Quota excluded or prorated for the period.', q: 133, std: 154, ok: true },
+        { rep: 'Krissy Stafford', type: 'Quota change', detail: 'Prior-role quota of 7 a month before joining the team; standard AE quota of 10 a month since.', q: 92, std: 110, ok: true },
+        { rep: 'Nathaniel McCormick, Stephen Kessler', type: 'Sale reassigned', detail: 'One September sale moved from Stephen to Nate.', ok: true },
+        { rep: 'Team', type: 'Gifted deals', detail: '16 deals credited to reps count in units and revenue but are excluded from close rate.', ok: true },
+        { rep: 'Team', type: 'Net units method', detail: 'Gross minus deals on the churn and launch-abort tabs, matched by account, rep and sold date. Recent months are provisional.', ok: false },
+        { rep: 'Team (2025 report)', type: '2025 quota basis', detail: 'Same monthly quotas, counted from each rep\'s first 2025 sale month (start dates inferred).', ok: false },
+        { rep: 'Team', type: 'Source of truth', detail: 'Where numbers conflict, the commission workbooks win.', ok: true }
+    ];
+    let auditOpener = null;
+    function openAudit() {
+        const body = document.getElementById('auditRows');
+        body.innerHTML = auditRows.map(r => `<tr><td class="audit-rep">${r.rep}</td><td>${r.type}</td><td>${r.detail}</td><td class="num">${r.q != null ? r.q : '—'}</td><td class="num">${r.std != null ? r.std : '—'}</td><td><span class="chip ${r.ok ? 'chip-ok' : 'chip-assumed'}">${r.ok ? 'Confirmed' : 'Assumed'}</span></td></tr>`).join('');
+        document.getElementById('auditOverlay').classList.add('open');
+        auditOpener = document.activeElement;
+        const c = document.getElementById('auditClose'); if (c) c.focus();
+    }
+    function closeAudit() {
+        document.getElementById('auditOverlay').classList.remove('open');
+        if (auditOpener && auditOpener.focus) auditOpener.focus();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAudit(); });
+    // ── Light / dark theme ──
+    function applyTheme(dark) {
+        document.body.classList.toggle('dark', dark);
+        const btn = document.getElementById('themeToggle');
+        if (btn) { btn.textContent = dark ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); }
+        if (window.Chart) { Chart.defaults.color = dark ? '#aab5cc' : '#666'; Chart.defaults.borderColor = dark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.1)'; }
+        const tp = document.getElementById('trendPanel'); if (tp && tp.classList.contains('open')) renderTrendCharts();
+        const cp = document.getElementById('cumPanel'); if (cp && cp.classList.contains('open')) renderCum();
+    }
+    function toggleTheme() {
+        const dark = !document.body.classList.contains('dark');
+        applyTheme(dark);
+        try { localStorage.setItem('cincTheme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    // Column-header sorting (replaces the old Sort By drop-downs). Click a header to sort; click again to reverse.
+    const sortState = { '2026': { key: 'Avg_ACV', dir: 'desc' }, '2025': { key: 'Avg_ACV', dir: 'desc' } };
+    function setSort(year, key) {
+        const s = sortState[year];
+        if (s.key === key) s.dir = s.dir === 'desc' ? 'asc' : 'desc';
+        else { s.key = key; s.dir = (key === 'Role' || key === 'Sales_Rep_Name') ? 'asc' : 'desc'; }
+        renderDashboard(year, true);
+    }
+    function renderDashboard(year, animate) {
+        const sortKey = sortState[year].key, sortDir = sortState[year].dir;
         let data;
         if (year === '2026') {
             data = decorate2026(get2026Data(), get2026Key());
@@ -998,20 +1205,40 @@
             const showFormer = document.getElementById('showFormer2025');
             if (!(showFormer && showFormer.checked)) data = data.filter(r => currentReps.includes(r.Sales_Rep_Name));
         }
-        let sorted;
-        if (sortBy === 'Close_Rate' && year === '2026') {
-            const key2026cr = get2026Key();
-            sorted = [...data].sort((a, b) => {
-                const apA = getAppts(a.Sales_Rep_Name, key2026cr);
-                const apB = getAppts(b.Sales_Rep_Name, key2026cr);
-                const crA = apA > 0 ? (a.Total_Units - getGifted(a.Sales_Rep_Name, key2026cr)) / apA : 0;
-                const crB = apB > 0 ? (b.Total_Units - getGifted(b.Sales_Rep_Name, key2026cr)) / apB : 0;
-                return crB - crA;
-            });
-        } else {
-            sorted = [...data].sort((a, b) => (b[sortBy] == null ? -1 : b[sortBy]) - (a[sortBy] == null ? -1 : a[sortBy]));
-        }
+        const key26 = get2026Key();
+        // value used to sort each column (null = no value; always sorted last)
+        const sortVal = (r) => {
+            if (sortKey === 'Appts' || sortKey === 'Close_Rate') {
+                const ap = year === '2026' ? getAppts(r.Sales_Rep_Name, key26) : (apptData2025[r.Sales_Rep_Name] || 0);
+                if (sortKey === 'Appts') return ap > 0 ? ap : null;
+                const cu = year === '2026' ? r.Total_Units - getGifted(r.Sales_Rep_Name, key26) : r.Total_Units;
+                return ap > 0 ? cu / ap : null;
+            }
+            const v = r[sortKey];
+            return v === undefined ? null : v;
+        };
+        const mult = sortDir === 'asc' ? 1 : -1;
+        const sorted = [...data].sort((a, b) => {
+            const va = sortVal(a), vb = sortVal(b);
+            if (va === null && vb === null) return a.Sales_Rep_Name.localeCompare(b.Sales_Rep_Name);
+            if (va === null) return 1;
+            if (vb === null) return -1;
+            const c = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
+            return c !== 0 ? c * mult : a.Sales_Rep_Name.localeCompare(b.Sales_Rep_Name);
+        });
+        // Top-3 highlighting only when ranking numerically from high to low
+        const rankSort = sortDir === 'desc' && sortKey !== 'Role' && sortKey !== 'Sales_Rep_Name';
+        document.querySelectorAll('#head' + year + ' th.sortable').forEach(th => {
+            const ar = th.querySelector('.sort-arrow');
+            if (ar) ar.textContent = th.dataset.key === sortKey ? (sortDir === 'asc' ? '▲' : '▼') : '';
+        });
+        renderPodium(year, sorted, sortKey, rankSort, sortVal);
+        let cardsHtml = '';
         const tbody = document.getElementById('tableBody' + year);
+        // Row slide animation (FLIP): remember where each rep's row is before re-sorting.
+        const canAnimate = animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const oldTop = {};
+        if (canAnimate) Array.from(tbody.children).forEach(tr => { if (tr.dataset && tr.dataset.rep) oldTop[tr.dataset.rep] = tr.getBoundingClientRect().top; });
         tbody.innerHTML = '';
 
         if (sorted.length === 0) {
@@ -1019,10 +1246,11 @@
         } else {
             sorted.forEach((rep, i) => {
                 const row = document.createElement('tr');
-                if (i < 3) row.classList.add('highlight-top3');
-                if (i === 0) row.classList.add('rank-1');
-                if (i === 1) row.classList.add('rank-2');
-                if (i === 2) row.classList.add('rank-3');
+                if (row.dataset) row.dataset.rep = rep.Sales_Rep_Name;
+                if (rankSort && i < 3) row.classList.add('highlight-top3');
+                if (rankSort && i === 0) row.classList.add('rank-1');
+                if (rankSort && i === 1) row.classList.add('rank-2');
+                if (rankSort && i === 2) row.classList.add('rank-3');
                 const rankDisplay = `<span class="rank-num">#${i+1}</span>`;
                 const pc = v => v === 0 ? `<span class="plat-zero">—</span>` : `<span class="plat-count">${v}</span>`;
                 const key2026 = get2026Key();
@@ -1032,13 +1260,13 @@
                 const closeRateClass = closeRatePct === null ? '' : closeRatePct >= 22 ? 'close-high' : closeRatePct >= 15 ? 'close-mid' : 'close-low';
                 const closeRateDisplay = closeRatePct !== null ? `<span class="${closeRateClass}">${closeRatePct}%</span>` : '—';
                 const netCells = true
-                    ? `<td class="num-cell"><strong>${rep.Net_Units}</strong>${rep.Lost_Units > 0 ? ` <span style="color:#b91c1c;font-size:11px;">(−${rep.Lost_Units})</span>` : ''}</td><td class="num-cell">${rep.Quota_Pct === null ? '<span class="plat-zero">—</span>' : `<strong>${(rep.Quota_Pct * 100).toFixed(1)}%</strong>`}</td>`
+                    ? `<td class="num-cell"><strong>${rep.Net_Units}</strong>${rep.Lost_Units > 0 ? ` <span style="color:#b91c1c;font-size:11px;">(−${rep.Lost_Units})</span>` : ''}${rep.Total_Units > 0 ? `<div class="gn-bar" title="${rep.Net_Units} kept, ${rep.Lost_Units} lost of ${rep.Total_Units} gross"><span class="gn-net" style="width:${rep.Net_Units / rep.Total_Units * 100}%"></span><span class="gn-lost" style="width:${rep.Lost_Units / rep.Total_Units * 100}%"></span></div>` : ''}</td><td class="num-cell">${rep.Quota_Pct === null ? '<span class="plat-zero">—</span>' : `<div class="q-wrap"><strong>${(rep.Quota_Pct * 100).toFixed(1)}%</strong><div class="q-bar" title="Marker = 100% of quota"><span class="q-fill${rep.Quota_Pct >= 1 ? ' hit' : ''}" style="width:${Math.min(rep.Quota_Pct, 1.25) / 1.25 * 100}%"></span><i class="q-mark"></i></div></div>`}</td>`
                     : '';
                 const apptCell = `<td class="num-cell">${appts > 0 ? appts : '<span class="plat-zero">—</span>'}</td><td class="num-cell">${closeRateDisplay}</td>`;
                 row.innerHTML = `
                     <td style="width:50px">${rankDisplay}</td>
                     <td><span class="role-badge role-${rep.Role}">${rep.Role}</span></td>
-                    <td><span class="rep-name">${rep.Sales_Rep_Name}</span></td>
+                    <td><div class="name-cell"><span class="avatar" style="background:${avatarColor(rep.Sales_Rep_Name)}">${initials(rep.Sales_Rep_Name)}</span><span class="rep-name">${rep.Sales_Rep_Name}</span></div></td>
                     <td class="num-cell"><strong>${rep.Total_Units}</strong></td>
                     ${netCells}
                     <td>${pc(rep.Solo)}</td><td>${pc(rep.Ramp)}</td><td>${pc(rep.Pro)}</td><td>${pc(rep.Select)}</td><td>${pc(rep.Prime)}</td>
@@ -1048,6 +1276,7 @@
                     <td class="currency">${fmt(rep.Avg_Setup_Fee)}</td>
                     <td class="currency">${fmt(rep.Total_Revenue)}</td>`;
                 tbody.appendChild(row);
+                cardsHtml += repCard(rep, i, closeRateDisplay);
             });
         }
 
@@ -1087,6 +1316,25 @@
             if (crEl) crEl.textContent = totalAppts2025 > 0 ? Math.round((totalUnits / totalAppts2025) * 100) + '%' : '—';
         }
 
+        if (canAnimate && Object.keys(oldTop).length) {
+            Array.from(tbody.children).forEach(tr => {
+                const n = tr.dataset && tr.dataset.rep;
+                if (!n || !(n in oldTop)) return;
+                const dy = oldTop[n] - tr.getBoundingClientRect().top;
+                if (!dy) return;
+                tr.style.transition = 'none';
+                tr.style.transform = 'translateY(' + dy + 'px)';
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    tr.style.transition = 'transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    tr.style.transform = '';
+                }));
+            });
+        }
+        const cardsEl = document.getElementById('cards' + year); if (cardsEl) cardsEl.innerHTML = cardsHtml;
+        const msel = document.getElementById('msel' + year); if (msel) msel.value = sortKey;
+        const mdir = document.getElementById('mdir' + year); if (mdir) mdir.textContent = sortDir === 'asc' ? '▲' : '▼';
+        renderKpis(year, data);
+
         // If trend panel is open and 2026 month changed, refresh charts
         if (year === '2026') {
             const panel = document.getElementById('trendPanel');
@@ -1098,6 +1346,7 @@
 
     renderDashboard('2025');
     renderDashboard('2026');
+    try { if (localStorage.getItem('cincTheme') === 'dark') applyTheme(true); } catch (e) {}
 
     // ── CHART.JS ──────────────────────────────────────────────────────────
     let sideBySideChartInst = null;
